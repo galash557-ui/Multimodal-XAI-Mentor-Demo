@@ -1,0 +1,67 @@
+{
+  "participant_id": "PDEMO",
+  "schedule_version": "phase-4-v6",
+  "conditions": [
+    {
+      "id": "visual_only",
+      "title": "Visual Only",
+      "text": "בתנאי זה תתנסו בבחירת מסלולים בעזרת התצוגה החזותית. תחילה יופיע תרחיש תרגול.",
+      "trials": [
+        {
+          "id": "trial-1",
+          "scenario_id": "SCN_903_H"
+        },
+        {
+          "id": "trial-2",
+          "scenario_id": "SCN_904_H"
+        }
+      ]
+    },
+    {
+      "id": "descriptive_audio",
+      "title": "Visual + Descriptive Audio",
+      "text": "בתנאי זה תתנסו בבחירת מסלולים בעזרת התצוגה החזותית והסברים קוליים תיאוריים. תחילה יופיע תרחיש תרגול.",
+      "audio_enabled": true,
+      "trials": [
+        {
+          "id": "trial-1",
+          "scenario_id": "SCN_905_H"
+        },
+        {
+          "id": "trial-2",
+          "scenario_id": "SCN_906_H"
+        }
+      ]
+    },
+    {
+      "id": "rationale_audio",
+      "title": "Visual + Rationale-based Audio",
+      "text": "בתנאי זה תתנסו בבחירת מסלולים בעזרת התצוגה החזותית והסברים קוליים מנמקים. תחילה יופיע תרחיש תרגול.",
+      "audio_enabled": true,
+      "trials": [
+        {
+          "id": "trial-1",
+          "scenario_id": "SCN_907_H"
+        },
+        {
+          "id": "trial-2",
+          "scenario_id": "SCN_908_H"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "id": "practice",
+    "scenario_id": "SCN_902_H"
+  },
+  "trials": [
+    {
+      "id": "trial-1",
+      "scenario_id": "SCN_003_H"
+    },
+    {
+      "id": "trial-2",
+      "scenario_id": "SCN_006_H"
+    }
+  ]
+}

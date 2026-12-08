@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>תרחיש ניווט</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/maplibre-gl/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="heatmap.css">
+  <script defer src="vendor/maplibre-gl/dist/maplibre-gl.js"></script>
+  <script type="module" src="heatmap.js"></script>
+</head>
+<body>
+  <p id="scenario-status" role="status">התרחיש נטען…</p>
+  <main class="root" hidden>
+    <div class="top">
+      <section class="mapPanel panel" aria-label="מפת המסלולים">
+        <div id="mapSurface" aria-hidden="true"></div>
+        <div id="mapStage">
+          <img id="baseImg" alt="" draggable="false">
+          <svg id="overlaySvg" aria-hidden="true"></svg>
+        </div>
+
+        <div class="ctrlCol">
+          <button class="ctrlBtn" id="zoomIn" type="button" aria-label="זום אין" title="זום אין"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="ctrlBtn" id="fitView" type="button" aria-label="מרכז מפה" title="מרכז מפה"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8v8H8z"/></svg></button>
+          <button class="ctrlBtn" id="zoomOut" type="button" aria-label="זום אאוט" title="זום אאוט"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        </div>
+
+        <button class="filterBtn" id="openFilter" type="button" aria-label="שכבות מפה" title="שכבות מפה">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </button>
+
+        <div class="mapLegend panel">
+          <div class="map-legend-title">מקרא מפה</div>
+          <div class="legRow"><span class="legLine route-key"></span><span>מסלול</span></div>
+          <div class="legRow"><span class="legLine selected-key"></span><span>מסלול נבחר</span></div>
+          <div class="legRow"><span class="legLine recommended-key"></span><span>מסלול מומלץ</span></div>
+          <div class="legRow"><span class="legLine traffic-key"></span><span>עומס</span></div>
+          <div class="legRow"><span class="toll-key">₪</span><span>אגרה</span></div>
+          <div class="legRow"><span class="comm-key"></span><span>תקשורת</span></div>
+          <div class="legRow"><span class="park-key"></span><span>פארק</span></div>
+        </div>
+        <small class="map-attribution" dir="ltr" hidden></small>
+      </section>
+
+      <section class="taskPanel panel" aria-labelledby="task-title">
+        <div class="task-details">
+          <h1 class="h" id="task-title">מטלה</h1>
+          <div id="scenario-audio-tools" hidden></div>
+          <div class="muted" id="taskText"></div>
+          <div class="muted requirements" id="requirementsText"></div>
+          <div class="small-note">אם יש יותר ממסלול אחד שעומד בדרישות, יש להעדיף את המסלול עם זמן הנסיעה הכולל הקצר מביניהם.</div>
+        </div>
+        <div class="task-recommendation">
+          <div class="sep"></div>
+          <div class="recBox">
+            <span class="recLabel">מסלול מומלץ</span>
+            <span class="recVal" id="recRoute"></span>
+          </div>
+          <p class="selection-help">לבחירה אפשר ללחוץ על המסלול במפה או להשתמש בכפתורי המסלולים ליד גרף המקטעים.</p>
+        </div>
+        <button class="btnPrimary" id="submitBtn" type="button" disabled>אישור בחירה</button>
+      </section>
+    </div>
+
+    <div class="bottom">
+      <section class="ganttPanel panel" aria-labelledby="gantt-title">
+        <h2 class="section-title" id="gantt-title">זמני מקטעים (דקות)</h2>
+        <div id="ganttContainer" class="ganttScroll"></div>
+        <div id="ganttAxis" class="gAxis" aria-hidden="true"></div>
+      </section>
+
+      <section class="vizPanel panel" aria-label="מפת חום של ציוני המקטעים">
+        <div id="displayed-route-indicator" aria-hidden="true"></div>
+        <div id="viz-container"></div>
+      </section>
+
+      <section class="legendPanel panel" aria-labelledby="legend-title">
+        <h2 class="section-title" id="legend-title">מקרא ציונים</h2>
+        <div class="score-scale" dir="ltr">
+          <div id="score-gradient" aria-hidden="true"></div>
+          <div class="score-scale-values"><span>0</span><span>50</span><span>100</span></div>
+        </div>
+        <p class="scale-note">ציון גבוה מציין</p>
+        <div id="vizLegendContent"></div>
+      </section>
+    </div>
+    <section id="scenario-player" class="panel" aria-label="נגן הסברים קוליים" hidden>
+      <div class="scenario-player-description" role="status">
+        <strong class="scenario-player-title"></strong>
+        <span class="scenario-player-status"></span>
+      </div>
+      <div class="scenario-player-timeline" dir="ltr">
+        <span class="scenario-player-elapsed">0:00.0</span>
+        <progress class="scenario-player-progress" aria-label="התקדמות ההשמעה" max="1" value="0"></progress>
+        <span class="scenario-player-duration">–</span>
+      </div>
+      <div class="scenario-player-controls">
+        <button type="button" data-control="play"><span aria-hidden="true">▶</span> הפעל</button>
+        <button type="button" data-control="stop"><span aria-hidden="true">■</span> עצור</button>
+        <button type="button" data-control="restart"><span aria-hidden="true">↺</span> השמע מהתחלה</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="filterModal" class="modal" aria-labelledby="filter-title">
+    <h2 class="section-title" id="filter-title">סינון שכבות</h2>
+    <div class="modalBtns">
+      <button id="showAll" class="mBtn no" type="button">הצג הכל</button>
+      <button id="hideAll" class="mBtn no" type="button">הסתר הכל</button>
+    </div>
+    <div id="filterList"></div>
+    <div class="modalBtns"><button class="mBtn no" id="closeFilter" type="button">סגור</button></div>
+  </dialog>
+
+  <dialog id="confirmModal" class="modal" aria-labelledby="confirm-title" aria-describedby="confirmText">
+    <h2 class="section-title" id="confirm-title">אישור בחירה</h2>
+    <p id="confirmText"></p>
+    <div class="modalBtns">
+      <button class="mBtn yes" id="doConfirm" type="button">כן, אני בטוח</button>
+      <button class="mBtn no" id="cancelConfirm" type="button">ביטול</button>
+    </div>
+  </dialog>
+</body>
+</html>

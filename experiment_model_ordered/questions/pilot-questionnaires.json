@@ -1,0 +1,357 @@
+{
+  "version": "thesis-draft-2026-11-21-v1",
+  "scales": {
+    "unlabeled": {
+      "min": 1,
+      "max": 7
+    },
+    "confidence": {
+      "min": 1,
+      "max": 7,
+      "anchors": { "1": "בכלל לא בטוח/ה", "7": "בטוח/ה מאוד" }
+    },
+    "perceived_influence": {
+      "min": 1,
+      "max": 7,
+      "anchors": { "1": "כלל לא השפיע", "4": "השפיע במידה בינונית", "7": "השפיע במידה רבה מאוד" }
+    },
+    "demand": {
+      "min": 1,
+      "max": 7,
+      "anchors": { "1": "נמוכה מאוד", "7": "גבוהה מאוד" }
+    },
+    "performance": {
+      "min": 1,
+      "max": 7,
+      "anchors": { "1": "בכלל לא הצלחתי", "7": "הצלחתי מאוד" }
+    },
+    "effort": {
+      "min": 1,
+      "max": 7,
+      "anchors": { "1": "מאמץ נמוך מאוד", "7": "מאמץ גבוה מאוד" }
+    },
+    "extent": {
+      "min": 1,
+      "max": 7,
+      "anchors": { "1": "בכלל לא", "7": "במידה רבה מאוד" }
+    }
+  },
+  "questionnaires": {
+    "background": {
+      "title": "שאלות רקע ודמוגרפיה",
+      "items": [
+        {
+          "id": "age",
+          "type": "number",
+          "prompt": "מה גילך?"
+        },
+        {
+          "id": "gender",
+          "type": "select",
+          "prompt": "מהו מגדרך?",
+          "options": [
+            {
+              "id": "male",
+              "label": "זכר"
+            },
+            {
+              "id": "female",
+              "label": "נקבה"
+            },
+            {
+              "id": "other",
+              "label": "אחר"
+            },
+            {
+              "id": "prefer_not_to_say",
+              "label": "מעדיף/ה לא לומר"
+            }
+          ]
+        },
+        {
+          "id": "native_language",
+          "type": "select",
+          "prompt": "מהי שפת האם שלך?",
+          "options": [
+            {
+              "id": "hebrew",
+              "label": "עברית"
+            },
+            {
+              "id": "arabic",
+              "label": "ערבית"
+            },
+            {
+              "id": "russian",
+              "label": "רוסית"
+            },
+            {
+              "id": "english",
+              "label": "אנגלית"
+            },
+            {
+              "id": "amharic",
+              "label": "אמהרית"
+            },
+            {
+              "id": "french",
+              "label": "צרפתית"
+            },
+            {
+              "id": "other",
+              "label": "אחר"
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "type": "select",
+          "prompt": "מהי רמת ההשכלה הגבוהה ביותר שהתחלת או השלמת?",
+          "options": [
+            {
+              "id": "no_degree",
+              "label": "ללא תואר"
+            },
+            {
+              "id": "certificate_or_courses",
+              "label": "תעודה או קורסים"
+            },
+            {
+              "id": "bachelors",
+              "label": "תואר ראשון"
+            },
+            {
+              "id": "masters",
+              "label": "תואר שני"
+            },
+            {
+              "id": "doctorate",
+              "label": "דוקטורט"
+            }
+          ]
+        },
+        {
+          "id": "occupation",
+          "type": "text",
+          "prompt": "מהו תחום הלימודים או העיסוק העיקרי שלך?"
+        },
+        {
+          "id": "navigation_frequency",
+          "type": "scale",
+          "prompt": "באיזו תדירות את/ה משתמש/ת באפליקציות ניווט כגון Waze או Google Maps?",
+          "scale": "unlabeled"
+        },
+        {
+          "id": "digital_literacy",
+          "type": "scale",
+          "prompt": "כיצד היית מדרג/ת את היכולת שלך ללמוד ולהשתמש באפליקציות ומוצרים דיגיטליים?",
+          "scale": "unlabeled"
+        },
+        {
+          "id": "visualization_familiarity",
+          "type": "scale",
+          "prompt": "עד כמה את/ה מכיר/ה ורגיל/ה לעבוד עם ויזואליזציות כגון גרפים, מפות ודיאגרמות?",
+          "scale": "unlabeled"
+        },
+        {
+          "id": "color_vision",
+          "type": "choice",
+          "prompt": "האם ידוע לך על עיוורון צבעים או על קושי בהבחנה בין צבעים מסוימים?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "כן"
+            },
+            {
+              "id": "no",
+              "label": "לא"
+            },
+            {
+              "id": "not_sure",
+              "label": "לא יודע/ת"
+            }
+          ]
+        },
+        {
+          "id": "driver_license",
+          "type": "choice",
+          "prompt": "האם ברשותך רישיון נהיגה בתוקף?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "כן"
+            },
+            {
+              "id": "no",
+              "label": "לא"
+            }
+          ]
+        },
+        {
+          "id": "voice_guidance_frequency",
+          "type": "scale",
+          "prompt": "באיזו תדירות את/ה משתמש/ת בהנחיה קולית בעת שימוש באפליקציות ניווט?",
+          "scale": "unlabeled"
+        }
+      ]
+    },
+    "post_scenario": {
+      "title": "שאלון לאחר תרחיש",
+      "append_scenario_items": true,
+      "items": [
+        {
+          "id": "confidence",
+          "type": "scale",
+          "prompt": "עד כמה את/ה בטוח/ה שהמסלול שבחרת הוא המסלול המתאים ביותר לדרישות התרחיש?",
+          "scale": "confidence"
+        },
+        {
+          "id": "perceived_influence",
+          "type": "scale",
+          "prompt": "עד כמה אופן הצגת המידע במערכת השפיע על בחירת המסלול שלך?",
+          "scale": "perceived_influence"
+        }
+      ]
+    },
+    "nasa_tlx": {
+      "title": "NASA-TLX",
+      "scoring": {
+        "measure_id": "raw_nasa_tlx",
+        "method": "mean",
+        "version": "raw-nasa-tlx-1-to-7-v1",
+        "reverse_base": 8,
+        "reverse_item_ids": [
+          "performance"
+        ]
+      },
+      "items": [
+        {
+          "id": "mental_demand",
+          "type": "scale",
+          "prompt": "עד כמה המשימות היו תובעניות מבחינה מנטלית?",
+          "scale": "demand"
+        },
+        {
+          "id": "physical_demand",
+          "type": "scale",
+          "prompt": "עד כמה המשימות היו תובעניות מבחינה פיזית?",
+          "scale": "demand"
+        },
+        {
+          "id": "temporal_demand",
+          "type": "scale",
+          "prompt": "עד כמה הרגשת לחץ זמן במהלך המשימות?",
+          "scale": "demand"
+        },
+        {
+          "id": "performance",
+          "type": "scale",
+          "prompt": "עד כמה לדעתך הצלחת בביצוע המשימות?",
+          "scale": "performance"
+        },
+        {
+          "id": "effort",
+          "type": "scale",
+          "prompt": "עד כמה היית צריך/ה להתאמץ כדי לבצע את המשימות?",
+          "scale": "effort"
+        },
+        {
+          "id": "frustration",
+          "type": "scale",
+          "prompt": "עד כמה הרגשת תסכול, לחץ או עצבנות במהלך המשימות?",
+          "scale": "extent"
+        }
+      ]
+    },
+    "tias": {
+      "title": "TIAS",
+      "scoring": {
+        "measure_id": "tias",
+        "method": "mean",
+        "version": "tias-1-to-7-v1",
+        "reverse_base": 8,
+        "reverse_item_ids": [
+          "tias_01",
+          "tias_02",
+          "tias_03",
+          "tias_04",
+          "tias_05"
+        ]
+      },
+      "items": [
+        {
+          "id": "tias_01",
+          "type": "scale",
+          "prompt": "מערכת ההמלצה מטעה.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_02",
+          "type": "scale",
+          "prompt": "מערכת ההמלצה פועלת בדרכים שאינן גלויות או ישירות.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_03",
+          "type": "scale",
+          "prompt": "אני חשדן/ית לגבי הכוונות, הפעולות או התוצרים של מערכת ההמלצה.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_04",
+          "type": "scale",
+          "prompt": "אני נזהר/ת מלהסתמך על מערכת ההמלצה.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_05",
+          "type": "scale",
+          "prompt": "הפעולות של מערכת ההמלצה עלולות להוביל לתוצאה שלילית.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_06",
+          "type": "scale",
+          "prompt": "יש לי ביטחון במערכת ההמלצה.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_07",
+          "type": "scale",
+          "prompt": "מערכת ההמלצה מעניקה לי תחושת ביטחון.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_08",
+          "type": "scale",
+          "prompt": "אני תופס/ת את מערכת ההמלצה כבעלת יושרה.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_09",
+          "type": "scale",
+          "prompt": "ניתן לסמוך על מערכת ההמלצה שתפעל באופן עקבי.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_10",
+          "type": "scale",
+          "prompt": "מערכת ההמלצה אמינה.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_11",
+          "type": "scale",
+          "prompt": "אני יכול/ה לסמוך על מערכת ההמלצה.",
+          "scale": "extent"
+        },
+        {
+          "id": "tias_12",
+          "type": "scale",
+          "prompt": "אני מרגיש/ה שהמערכת מוכרת לי ושאני מבין/ה כיצד היא פועלת.",
+          "scale": "extent"
+        }
+      ]
+    }
+  }
+}

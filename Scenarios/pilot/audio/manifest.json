@@ -1,0 +1,225 @@
+{
+  "version": "pilot-audio-v1",
+  "temporary": true,
+  "testNotice": "שמע זמני לפיילוט · צלילי בדיקה",
+  "instructions": "הנחיות האזנה זמניות: האזינו להסבר של המסלול המומלץ ולהסברי המקטעים הרלוונטיים בו. האזנה להסברים על המסלולים האחרים נתונה לבחירתכם.",
+  "clips": {
+    "practice-scenic-descriptive-general": "media/practice-scenic-descriptive-general.mp3",
+    "practice-scenic-descriptive-route-a": "media/practice-scenic-descriptive-route-a.mp3",
+    "practice-scenic-descriptive-segment-a-1": "media/practice-scenic-descriptive-segment-a-1.mp3",
+    "practice-scenic-descriptive-segment-a-2": "media/practice-scenic-descriptive-segment-a-2.mp3",
+    "practice-scenic-descriptive-segment-a-3": "media/practice-scenic-descriptive-segment-a-3.mp3",
+    "practice-scenic-descriptive-route-b": "media/practice-scenic-descriptive-route-b.mp3",
+    "practice-scenic-descriptive-segment-b-1": "media/practice-scenic-descriptive-segment-b-1.mp3",
+    "practice-scenic-descriptive-segment-b-2": "media/practice-scenic-descriptive-segment-b-2.mp3",
+    "practice-scenic-descriptive-segment-b-3": "media/practice-scenic-descriptive-segment-b-3.mp3",
+    "practice-scenic-descriptive-route-c": "media/practice-scenic-descriptive-route-c.mp3",
+    "practice-scenic-descriptive-segment-c-1": "media/practice-scenic-descriptive-segment-c-1.mp3",
+    "practice-scenic-descriptive-segment-c-2": "media/practice-scenic-descriptive-segment-c-2.mp3",
+    "practice-scenic-descriptive-segment-c-3": "media/practice-scenic-descriptive-segment-c-3.mp3",
+    "practice-scenic-rationale-route-a": "media/practice-scenic-rationale-route-a.mp3",
+    "practice-scenic-rationale-segment-a-1": "media/practice-scenic-rationale-segment-a-1.mp3",
+    "practice-scenic-rationale-segment-a-2": "media/practice-scenic-rationale-segment-a-2.mp3",
+    "practice-scenic-rationale-segment-a-3": "media/practice-scenic-rationale-segment-a-3.mp3",
+    "practice-scenic-rationale-route-b": "media/practice-scenic-rationale-route-b.mp3",
+    "practice-scenic-rationale-segment-b-1": "media/practice-scenic-rationale-segment-b-1.mp3",
+    "practice-scenic-rationale-segment-b-2": "media/practice-scenic-rationale-segment-b-2.mp3",
+    "practice-scenic-rationale-segment-b-3": "media/practice-scenic-rationale-segment-b-3.mp3",
+    "practice-scenic-rationale-route-c": "media/practice-scenic-rationale-route-c.mp3",
+    "practice-scenic-rationale-segment-c-1": "media/practice-scenic-rationale-segment-c-1.mp3",
+    "practice-scenic-rationale-segment-c-2": "media/practice-scenic-rationale-segment-c-2.mp3",
+    "practice-scenic-rationale-segment-c-3": "media/practice-scenic-rationale-segment-c-3.mp3",
+    "scn-905-h-descriptive-route-a": "media/scn-905-h-descriptive-route-a.mp3",
+    "scn-905-h-descriptive-segment-a-1": "media/scn-905-h-descriptive-segment-a-1.mp3",
+    "scn-905-h-descriptive-segment-a-2": "media/scn-905-h-descriptive-segment-a-2.mp3",
+    "scn-905-h-descriptive-segment-a-3": "media/scn-905-h-descriptive-segment-a-3.mp3",
+    "scn-905-h-descriptive-route-b": "media/scn-905-h-descriptive-route-b.mp3",
+    "scn-905-h-descriptive-segment-b-1": "media/scn-905-h-descriptive-segment-b-1.mp3",
+    "scn-905-h-descriptive-segment-b-2": "media/scn-905-h-descriptive-segment-b-2.mp3",
+    "scn-905-h-descriptive-segment-b-3": "media/scn-905-h-descriptive-segment-b-3.mp3",
+    "scn-905-h-descriptive-route-c": "media/scn-905-h-descriptive-route-c.mp3",
+    "scn-905-h-descriptive-segment-c-1": "media/scn-905-h-descriptive-segment-c-1.mp3",
+    "scn-905-h-descriptive-segment-c-2": "media/scn-905-h-descriptive-segment-c-2.mp3",
+    "scn-905-h-descriptive-segment-c-3": "media/scn-905-h-descriptive-segment-c-3.mp3",
+    "scn-906-h-descriptive-route-a": "media/scn-906-h-descriptive-route-a.mp3",
+    "scn-906-h-descriptive-segment-a-1": "media/scn-906-h-descriptive-segment-a-1.mp3",
+    "scn-906-h-descriptive-segment-a-2": "media/scn-906-h-descriptive-segment-a-2.mp3",
+    "scn-906-h-descriptive-segment-a-3": "media/scn-906-h-descriptive-segment-a-3.mp3",
+    "scn-906-h-descriptive-route-b": "media/scn-906-h-descriptive-route-b.mp3",
+    "scn-906-h-descriptive-segment-b-1": "media/scn-906-h-descriptive-segment-b-1.mp3",
+    "scn-906-h-descriptive-segment-b-2": "media/scn-906-h-descriptive-segment-b-2.mp3",
+    "scn-906-h-descriptive-segment-b-3": "media/scn-906-h-descriptive-segment-b-3.mp3",
+    "scn-906-h-descriptive-route-c": "media/scn-906-h-descriptive-route-c.mp3",
+    "scn-906-h-descriptive-segment-c-1": "media/scn-906-h-descriptive-segment-c-1.mp3",
+    "scn-906-h-descriptive-segment-c-2": "media/scn-906-h-descriptive-segment-c-2.mp3",
+    "scn-906-h-descriptive-segment-c-3": "media/scn-906-h-descriptive-segment-c-3.mp3",
+    "scn-907-h-rationale-route-a": "media/scn-907-h-rationale-route-a.mp3",
+    "scn-907-h-rationale-segment-a-1": "media/scn-907-h-rationale-segment-a-1.mp3",
+    "scn-907-h-rationale-segment-a-2": "media/scn-907-h-rationale-segment-a-2.mp3",
+    "scn-907-h-rationale-segment-a-3": "media/scn-907-h-rationale-segment-a-3.mp3",
+    "scn-907-h-rationale-route-b": "media/scn-907-h-rationale-route-b.mp3",
+    "scn-907-h-rationale-segment-b-1": "media/scn-907-h-rationale-segment-b-1.mp3",
+    "scn-907-h-rationale-segment-b-2": "media/scn-907-h-rationale-segment-b-2.mp3",
+    "scn-907-h-rationale-segment-b-3": "media/scn-907-h-rationale-segment-b-3.mp3",
+    "scn-907-h-rationale-route-c": "media/scn-907-h-rationale-route-c.mp3",
+    "scn-907-h-rationale-segment-c-1": "media/scn-907-h-rationale-segment-c-1.mp3",
+    "scn-907-h-rationale-segment-c-2": "media/scn-907-h-rationale-segment-c-2.mp3",
+    "scn-907-h-rationale-segment-c-3": "media/scn-907-h-rationale-segment-c-3.mp3",
+    "scn-908-h-rationale-route-a": "media/scn-908-h-rationale-route-a.mp3",
+    "scn-908-h-rationale-segment-a-1": "media/scn-908-h-rationale-segment-a-1.mp3",
+    "scn-908-h-rationale-segment-a-2": "media/scn-908-h-rationale-segment-a-2.mp3",
+    "scn-908-h-rationale-segment-a-3": "media/scn-908-h-rationale-segment-a-3.mp3",
+    "scn-908-h-rationale-route-b": "media/scn-908-h-rationale-route-b.mp3",
+    "scn-908-h-rationale-segment-b-1": "media/scn-908-h-rationale-segment-b-1.mp3",
+    "scn-908-h-rationale-segment-b-2": "media/scn-908-h-rationale-segment-b-2.mp3",
+    "scn-908-h-rationale-segment-b-3": "media/scn-908-h-rationale-segment-b-3.mp3",
+    "scn-908-h-rationale-route-c": "media/scn-908-h-rationale-route-c.mp3",
+    "scn-908-h-rationale-segment-c-1": "media/scn-908-h-rationale-segment-c-1.mp3",
+    "scn-908-h-rationale-segment-c-2": "media/scn-908-h-rationale-segment-c-2.mp3",
+    "scn-908-h-rationale-segment-c-3": "media/scn-908-h-rationale-segment-c-3.mp3"
+  },
+  "scenarios": {
+    "SCN_902_H": {
+      "descriptive_audio": {
+        "version": "practice-scenic-descriptive-v1",
+        "temporary": false,
+        "instructions": "הנחיות האזנה: האזינו להסבר של המסלול המומלץ ולהסברי המקטעים הרלוונטיים בו. האזנה להסברים על המסלולים האחרים נתונה לבחירתכם.",
+        "general": "practice-scenic-descriptive-general",
+        "routes": {
+          "A": "practice-scenic-descriptive-route-a",
+          "B": "practice-scenic-descriptive-route-b",
+          "C": "practice-scenic-descriptive-route-c"
+        },
+        "segments": {
+          "A:1": "practice-scenic-descriptive-segment-a-1",
+          "A:2": "practice-scenic-descriptive-segment-a-2",
+          "A:3": "practice-scenic-descriptive-segment-a-3",
+          "B:1": "practice-scenic-descriptive-segment-b-1",
+          "B:2": "practice-scenic-descriptive-segment-b-2",
+          "B:3": "practice-scenic-descriptive-segment-b-3",
+          "C:1": "practice-scenic-descriptive-segment-c-1",
+          "C:2": "practice-scenic-descriptive-segment-c-2",
+          "C:3": "practice-scenic-descriptive-segment-c-3"
+        }
+      },
+      "rationale_audio": {
+        "version": "practice-scenic-rationale-v1",
+        "temporary": false,
+        "instructions": "הנחיות האזנה: האזינו להסבר של המסלול המומלץ ולהסברי המקטעים הרלוונטיים בו. האזנה להסברים על המסלולים האחרים נתונה לבחירתכם.",
+        "general": "practice-scenic-descriptive-general",
+        "routes": {
+          "A": "practice-scenic-rationale-route-a",
+          "B": "practice-scenic-rationale-route-b",
+          "C": "practice-scenic-rationale-route-c"
+        },
+        "segments": {
+          "A:1": "practice-scenic-rationale-segment-a-1",
+          "A:2": "practice-scenic-rationale-segment-a-2",
+          "A:3": "practice-scenic-rationale-segment-a-3",
+          "B:1": "practice-scenic-rationale-segment-b-1",
+          "B:2": "practice-scenic-rationale-segment-b-2",
+          "B:3": "practice-scenic-rationale-segment-b-3",
+          "C:1": "practice-scenic-rationale-segment-c-1",
+          "C:2": "practice-scenic-rationale-segment-c-2",
+          "C:3": "practice-scenic-rationale-segment-c-3"
+        }
+      }
+    },
+    "SCN_905_H": {
+      "descriptive_audio": {
+        "version": "scn-905-h-descriptive-v2",
+        "temporary": false,
+        "instructions": "הנחיות האזנה: האזינו להסבר של המסלול המומלץ ולהסברי המקטעים הרלוונטיים בו. האזנה להסברים על המסלולים האחרים נתונה לבחירתכם.",
+        "general": "practice-scenic-descriptive-general",
+        "routes": {
+          "A": "scn-905-h-descriptive-route-a",
+          "B": "scn-905-h-descriptive-route-b",
+          "C": "scn-905-h-descriptive-route-c"
+        },
+        "segments": {
+          "A:1": "scn-905-h-descriptive-segment-a-1",
+          "A:2": "scn-905-h-descriptive-segment-a-2",
+          "A:3": "scn-905-h-descriptive-segment-a-3",
+          "B:1": "scn-905-h-descriptive-segment-b-1",
+          "B:2": "scn-905-h-descriptive-segment-b-2",
+          "B:3": "scn-905-h-descriptive-segment-b-3",
+          "C:1": "scn-905-h-descriptive-segment-c-1",
+          "C:2": "scn-905-h-descriptive-segment-c-2",
+          "C:3": "scn-905-h-descriptive-segment-c-3"
+        }
+      }
+    },
+    "SCN_906_H": {
+      "descriptive_audio": {
+        "version": "scn-906-h-descriptive-v2",
+        "temporary": false,
+        "instructions": "הנחיות האזנה: האזינו להסבר של המסלול המומלץ ולהסברי המקטעים הרלוונטיים בו. האזנה להסברים על המסלולים האחרים נתונה לבחירתכם.",
+        "general": "practice-scenic-descriptive-general",
+        "routes": {
+          "A": "scn-906-h-descriptive-route-a",
+          "B": "scn-906-h-descriptive-route-b",
+          "C": "scn-906-h-descriptive-route-c"
+        },
+        "segments": {
+          "A:1": "scn-906-h-descriptive-segment-a-1",
+          "A:2": "scn-906-h-descriptive-segment-a-2",
+          "A:3": "scn-906-h-descriptive-segment-a-3",
+          "B:1": "scn-906-h-descriptive-segment-b-1",
+          "B:2": "scn-906-h-descriptive-segment-b-2",
+          "B:3": "scn-906-h-descriptive-segment-b-3",
+          "C:1": "scn-906-h-descriptive-segment-c-1",
+          "C:2": "scn-906-h-descriptive-segment-c-2",
+          "C:3": "scn-906-h-descriptive-segment-c-3"
+        }
+      }
+    },
+    "SCN_907_H": {
+      "rationale_audio": {
+        "version": "scn-907-h-rationale-v2",
+        "temporary": false,
+        "instructions": "הנחיות האזנה: האזינו להסבר של המסלול המומלץ ולהסברי המקטעים הרלוונטיים בו. האזנה להסברים על המסלולים האחרים נתונה לבחירתכם.",
+        "general": "practice-scenic-descriptive-general",
+        "routes": {
+          "A": "scn-907-h-rationale-route-a",
+          "B": "scn-907-h-rationale-route-b",
+          "C": "scn-907-h-rationale-route-c"
+        },
+        "segments": {
+          "A:1": "scn-907-h-rationale-segment-a-1",
+          "A:2": "scn-907-h-rationale-segment-a-2",
+          "A:3": "scn-907-h-rationale-segment-a-3",
+          "B:1": "scn-907-h-rationale-segment-b-1",
+          "B:2": "scn-907-h-rationale-segment-b-2",
+          "B:3": "scn-907-h-rationale-segment-b-3",
+          "C:1": "scn-907-h-rationale-segment-c-1",
+          "C:2": "scn-907-h-rationale-segment-c-2",
+          "C:3": "scn-907-h-rationale-segment-c-3"
+        }
+      }
+    },
+    "SCN_908_H": {
+      "rationale_audio": {
+        "version": "scn-908-h-rationale-v2",
+        "temporary": false,
+        "instructions": "הנחיות האזנה: האזינו להסבר של המסלול המומלץ ולהסברי המקטעים הרלוונטיים בו. האזנה להסברים על המסלולים האחרים נתונה לבחירתכם.",
+        "general": "practice-scenic-descriptive-general",
+        "routes": {
+          "A": "scn-908-h-rationale-route-a",
+          "B": "scn-908-h-rationale-route-b",
+          "C": "scn-908-h-rationale-route-c"
+        },
+        "segments": {
+          "A:1": "scn-908-h-rationale-segment-a-1",
+          "A:2": "scn-908-h-rationale-segment-a-2",
+          "A:3": "scn-908-h-rationale-segment-a-3",
+          "B:1": "scn-908-h-rationale-segment-b-1",
+          "B:2": "scn-908-h-rationale-segment-b-2",
+          "B:3": "scn-908-h-rationale-segment-b-3",
+          "C:1": "scn-908-h-rationale-segment-c-1",
+          "C:2": "scn-908-h-rationale-segment-c-2",
+          "C:3": "scn-908-h-rationale-segment-c-3"
+        }
+      }
+    }
+  }
+}

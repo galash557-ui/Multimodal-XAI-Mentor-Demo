@@ -1,0 +1,492 @@
+/* GLOBAL FONT RESET - SAN-SERIF STACK */
+    * { box-sizing: border-box; user-select: none; font-family: Arial, sans-serif !important; }
+  html, body { margin: 0; background: #0b0f17; color: #e8eefc; font-size: 14px; }
+
+  .root {
+      --layout-gap: clamp(5px, 1vh, 8px);
+      --panel-padding: clamp(6px, 1.2vh, 12px);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: var(--layout-gap);
+      padding: var(--layout-gap);
+  }
+
+  /* Shared Panel Style */
+  .panel {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(11,15,23,0.95);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      border-radius: 8px;
+  }
+    /* הוסף את זה בתוך ה-style tag של ה-HTML המיוצא */
+    .small-note {
+        font-size: 16px;
+        opacity: 0.7;
+        margin-top: 4px;
+        line-height: 1.4;
+    }
+
+  .top { flex: 1 0 auto; min-height: 230px; display: flex; gap: var(--layout-gap); direction: ltr; }
+
+  /* Map Panel */
+  .mapPanel { flex: 1; min-width: 0; position: relative; overflow: clip; background: #000; }
+  #mapSurface { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+  #mapSurface.map-surface-ready { visibility: visible; }
+  #mapStage { position: absolute; left: 0; top: 0; transform-origin: 0 0; touch-action: none; will-change: transform; }
+  #baseImg { display: block; pointer-events: none; }
+  .map-attribution {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 0;
+      padding: 2px 5px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #26374a;
+      font-size: 10px;
+  }
+  .map-attribution a { color: inherit; }
+  #overlaySvg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: auto; }
+
+  .ctrlCol { position: absolute; left: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 10; }
+
+  .ctrlBtn, .filterBtn {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(15,23,42,0.9);
+      color: white; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.1s;
+  }
+  .ctrlBtn:hover, .filterBtn:hover { background: rgba(255,255,255,0.1); }
+  .ctrlBtn svg, .filterBtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  .filterBtn { position: absolute; left: 10px; bottom: 10px; z-index: 20; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+  .filterBtn.has-active::after {
+      content: ""; position: absolute; top: 6px; right: 6px;
+      width: 8px; height: 8px; background: #F59E0B;
+      border-radius: 50%; border: 1px solid #1e293b;
+  }
+
+  .mapLegend { position: absolute; right: 10px; bottom: 10px; padding: 10px; width: 140px; direction: rtl; text-align: right; pointer-events: none; z-index: 15; font-size: 14px; }
+  .legRow { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .legLine { width: 24px; height: 3px; border-radius: 1px; }
+
+  /* Task Panel */
+  .taskPanel {
+      --task-gap: clamp(3px, 0.65vh, 8px);
+      flex: 0 0 clamp(420px, 34vw, 510px);
+      max-width: 44%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--task-gap);
+      padding: clamp(8px, 1.5vh, 14px);
+      direction: rtl;
+      text-align: right;
+  }
+  .h { font-weight: 700; font-size: 24px; color: #fff; margin-bottom: 4px; }
+  .muted { font-size: 20px; opacity: 0.8; line-height: 1.5; white-space: pre-wrap; }
+  .sep { height: 1px; background: rgba(255,255,255,0.1); }
+
+  .recBox {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.55) 0%, rgba(168, 85, 247, 0.28) 100%); border: none; border-radius: 20px; padding: clamp(4px, 0.8vh, 8px) 10px;
+    font-weight: bold; font-family: inherit !important;
+    font-size: inherit; display: inline-flex; align-items: center; color: #fdfdfd;
+    gap: clamp(8px, 1.5vw, 20px); }
+  .recBox::before { content: "✨"; font-size: 1.25em; }
+  .recLabel { font-size: clamp(15px, 2.05vh, 20px); font-weight: normal; color: #fdfdfd; }
+  .recVal { font-size: clamp(17px, 2.3vh, 22px); font-weight: bold; color: #fdfdfd; }
+
+  .btnPrimary {
+      flex: none;
+      width: 100%;
+      min-height: clamp(40px, 6.5vh, 52px);
+      padding: 6px 10px;
+      background: #2563EB;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: clamp(16px, 2.2vh, 20px);
+      font-weight: 700;
+      cursor: pointer;
+  }
+  .btnPrimary:hover:not(:disabled) { background: #1D4ED8; }
+  .btnPrimary:disabled { background: #283449; color: #c5cfde; cursor: not-allowed; }
+
+  /* Bottom Panel Layout - RTL */
+  .bottom { flex: none; min-height: clamp(190px, 27vh, 270px); display: flex; gap: var(--layout-gap); direction: rtl; }
+
+  /* 1. GANTT PANEL (Rightmost) */
+  .ganttPanel {
+      width: 38%;
+      min-width: 320px;
+      padding: var(--panel-padding);
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+  }
+
+  /* 2. VIZ PANEL (Center) */
+  .vizPanel {
+      flex: 1;
+      padding: var(--panel-padding);
+      direction: rtl;
+      overflow: visible !important; /* חשוב מאוד כדי שהמשולש לא ייחתך */
+      display: flex;
+      flex-direction: column;
+      position: relative; /* הוסף את השורה הזו */
+  }
+  #displayed-route-indicator {
+      position: absolute;
+      /* הפאנל של הויזואליזציה דוחף פנימה 12px (Padding).
+         המשולש שלנו ברוחב 14px. כדי שהבסיס שלו יישב בול על המסגרת ב-12px,
+         נמקם אותו במינוס 2 (14-12) כך שהשפיץ שלו יבלוט החוצה ימינה. */
+      right: -2px;
+      top: 50%;
+      width: 0;
+      height: 0;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 14px solid #3B82F6; /* המשולש מצביע ימינה */
+      transition: top 0.3s ease-in-out;
+      z-index: 100;
+      display: none;
+  }
+
+  /* 3. LEGEND PANEL (Leftmost) */
+  .legendPanel {
+      width: 190px;
+      padding: var(--panel-padding);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      direction: rtl;
+  }
+  .legItem { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px; }
+  .legColorBox { width: 14px; height: 14px; margin-top: 3px; border-radius: 3px; flex-shrink: 0; }
+    .legContent { display: flex; flex-direction: column; font-family: Arial, sans-serif !important;}
+    .legTitle { font-weight: 800; font-size: 14px; font-family: Arial, sans-serif !important;}
+    .legDesc { font-size: 12px; opacity: 0.7; margin-top: 2px; font-family: Arial, sans-serif !important;}
+
+  /* Viz Container inside Panel */
+  #viz-container {
+    width: 100%;
+    flex: 1;
+    box-sizing: border-box;
+    border: 2px solid #3B82F6;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    padding: var(--panel-padding);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .viz-headers-row {
+      display: flex; width: 100%; margin-bottom: 8px; padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .viz-header-item {
+      flex: 1; text-align: center; font-weight: bold; font-size: 13px; color: #cbd5e1;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  /* Heatmap - Fixed Column Width Logic */
+  .heatmap-table { width: 100%; flex: 1; border-collapse: collapse; table-layout: fixed; }
+
+  /* Force fixed width on first column, let others flex */
+  .heatmap-table th:first-child,
+  .heatmap-table td:first-child {
+      width: 90px; /* Fixed narrow width */
+      max-width: 90px;
+      padding-left: 4px;
+      text-align: right !important;
+      white-space: nowrap;
+  }
+
+  .heatmap-table th { padding-bottom: 6px; text-align: center; vertical-align: bottom; }
+  .heatmap-table td { border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+  .heatmap-cell {
+      text-align: center; vertical-align: middle;
+      color: #fff; font-weight: 900; font-size: 12px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 5px rgba(0,0,0,0.8);
+      margin: 2px; border-radius: 4px; height: 100%;
+  }
+  .heatmap-table td > div { height: 85%; width: 92%; margin: 0 auto; display:flex; align-items:center; justify-content:center; border-radius:4px; }
+  .segment-badge {
+      display: inline-block; width: 20px; height: 20px; line-height: 20px;
+      border-radius: 50%; background-color: #1E4ED8; color: white; text-align: center; font-weight: bold; font-size: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  /* Gantt Styles */
+  .ganttScroll {
+      flex: 1;
+      padding-left: 0;
+      padding-right: 4px;
+      direction: rtl;
+  }
+
+  .ganttRow {
+      display: flex; align-items: center; min-height: clamp(36px, 5.1vh, 42px); margin-bottom: clamp(3px, 0.9vh, 9px);
+      cursor: pointer; transition: 0.1s;
+      border-radius: 6px; border: 1px solid transparent;
+      position: relative;
+      margin-left: 4px;
+  }
+  .ganttRow:last-child { margin-bottom: 0; }
+  .ganttRow:hover { background: rgba(255,255,255,0.05); }
+
+  .ganttRow.active {
+      background: rgba(59,130,246,0.2);
+      border: 2px solid #3B82F6;
+      box-shadow: inset 0 0 10px rgba(59,130,246,0.3);
+  }
+
+  .gLabel { width: 60px; font-weight: 700; font-size: 14px; }
+  .gTrackContainer { flex: 1; height: 28px; position: relative; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .gBar { height: 100%; position: absolute; right: 0; top: 0; bottom: 0; border-radius: 4px; overflow: hidden; direction: rtl; display: flex; }
+  .gSeg { height: 100%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #000; background: #8CCBFF; border-left: 3px solid #000; box-sizing: border-box; }
+  .gSeg:last-child { border-left: none; }
+    .gAxis { flex: none; position: relative; height: 20px; margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.1); margin-right: 60px; direction: ltr; }
+    .gAxis .gAxisUnitLabel { position: absolute; right: -8px; top: 0; bottom: auto; font-size: 11px; line-height: 20px; opacity: 0.9; color: #cbd5e1; pointer-events: none; user-select: none; }
+    /* global style for fixed-positioned unit label (exported render will place it fixed at viewport right) */
+    .gAxisUnitLabel { font-size: 11px; color: #cbd5e1; opacity: 0.9; pointer-events: none; user-select: none; background: transparent; }
+
+  /* Modals */
+  .modal { background: #1b1b1c; border: 1px solid #334155; width: 400px; max-width: 90%; padding: 20px; border-radius: 12px; text-align: center; direction: rtl; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5); }
+  .modalBtns { display: flex; gap: 10px; margin-top: 20px; justify-content: center; }
+  .mBtn { padding: 10px 20px; border-radius: 6px; cursor: pointer; border: none; font-weight: 700; flex:1; }
+  .mBtn.yes { background: #2563EB; color: white; }
+  .mBtn.no { background: rgba(255,255,255,0.1); color: white; }
+  .filterRow { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+[hidden] { display: none !important; }
+#scenario-status { padding: 16px; }
+button:focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; }
+.taskPanel .h { margin: 0; font-size: clamp(20px, 2.8vh, 24px); }
+.taskPanel .muted { font-size: clamp(15px, 2.2vh, 18px); line-height: 1.25; }
+.taskPanel .small-note {
+  margin: 0;
+  font-size: clamp(12px, 1.8vh, 14px);
+  line-height: 1.25;
+  color: #d3dce9;
+  opacity: 1;
+}
+.requirements { font-weight: 700; }
+.taskPanel .requirements.prominent {
+  font-size: clamp(18px, min(2.65vh, 1.65vw), 24px);
+  font-weight: 900;
+  opacity: 1;
+}
+.selection-help { margin: 0; font-size: clamp(12px, 1.8vh, 14px); line-height: 1.25; }
+.recBox { border: 1px solid #ffe08a; }
+.mapLegend { width: 155px; bottom: 24px; }
+.map-legend-title { font-weight: 700; margin-bottom: 8px; }
+.route-key { background: #8ccbff; }
+.selected-key { background: #1e4ed8; }
+.recommended-key { height: 0; border-top: 3px dashed #ffe08a; }
+.traffic-key { height: 0; border-top: 3px dashed #ff0022; }
+.toll-key { display: inline-grid; place-items: center; width: 24px; color: #151515; background: #ffe100; border-radius: 10px; font-weight: 700; }
+.comm-key { width: 24px; height: 10px; background: #7652a6; border: 1px solid #c4a0ff; }
+.park-key { width: 24px; height: 10px; background: #00b34b; }
+.section-title { font-size: clamp(14px, 2.1vh, 16px); margin: 0 0 clamp(4px, 0.9vh, 10px); }
+.vizPanel { min-width: 0; }
+.legendPanel { width: clamp(165px, 15.5vw, 206px); flex-shrink: 0; }
+.score-scale { font-variant-numeric: tabular-nums; }
+#score-gradient { height: clamp(8px, 1.4vh, 14px); border: 1px solid #788092; border-radius: 4px; }
+.score-scale-values { display: flex; justify-content: space-between; padding-top: 2px; font-size: 12px; }
+.scale-note { margin: 4px 0 3px; font-weight: 700; font-size: 13px; }
+.legItem { display: block; margin-bottom: 3px; line-height: 1.18; }
+.legItem:last-child { margin-bottom: 0; }
+.legDesc { color: #dde4ef; opacity: 1; margin-top: 0; }
+.heatmap-table caption { font-weight: 700; font-size: clamp(14px, 2.1vh, 16px); margin-bottom: clamp(3px, 0.8vh, 8px); text-align: right; }
+.heatmap-table th[scope="row"] { text-align: right; }
+.heatmap-table .heatmap-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 92%;
+  min-height: 24px;
+  height: 85%;
+  margin: 0 auto;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+.ganttRow.recommended { border: 2px dashed #ffe08a; }
+.ganttRow.active { background: #1d3456; }
+.route-controls { flex: 0 0 115px; }
+.gLabel {
+  width: auto;
+  border: 0;
+  background: transparent;
+  color: #f5f7ff;
+  padding: 3px 7px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.route-status { display: block; min-height: 14px; padding-inline: 7px; font-size: 11px; }
+.exact-route-times .route-controls { flex-basis: 132px; }
+.route-meta { display: flex; align-items: center; justify-content: space-between; padding-inline-end: 7px; }
+.route-time { color: #f5f7ff; font-size: 12px; font-variant-numeric: tabular-nums; }
+.recommended .route-status { color: #ffe08a; }
+.gAxis { margin-right: 120px; }
+.exact-route-times .gAxis { margin-right: 137px; }
+.axis-tick { position: absolute; padding-top: 4px; margin-right: -2px; font-size: clamp(11px, 1.75vh, 14px); }
+.axis-tick::before { content: ""; position: absolute; top: 0; right: 2px; width: 1px; height: 5px; background: #8593a9; }
+.modal { color: #e8eefc; }
+.modal::backdrop { background: rgb(0 0 0 / 70%); }
+#filterModal { width: 320px; }
+#filterList { text-align: right; }
+.filter-toggle { flex: 0 0 92px; }
+
+#scenario-audio-tools p {
+  margin: 0;
+  font-size: clamp(12px, 1.8vh, 13px);
+  line-height: 1.25;
+}
+.scenario-audio-notice { color: #ffd88a; }
+
+.scenario-audio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 26px;
+  height: 25px;
+  padding: 0 4px;
+  border: 1px solid #69809e;
+  border-radius: 4px;
+  background: #182b42;
+  color: #f3f7ff;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.scenario-audio-button:hover:not(:disabled) { background: #304c6e; }
+.scenario-audio-button:disabled { opacity: 0.65; cursor: default; }
+.scenario-audio-button svg {
+  height: 16px;
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.heatmap-table th .scenario-audio-button {
+  height: 23px;
+  margin-inline-start: 5px;
+}
+
+#scenario-player {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 1.2fr) auto;
+  align-items: center;
+  gap: 4px clamp(8px, 1vw, 16px);
+  padding: 4px var(--panel-padding);
+  background: #121f31;
+  border-color: #324864;
+}
+.scenario-player-description {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.scenario-player-title { color: #f4f7ff; }
+.scenario-player-status { color: #c6d3e5; font-size: 13px; }
+.scenario-player-timeline {
+  display: grid;
+  grid-template-columns: 5ch minmax(0, 1fr) 5ch;
+  align-items: center;
+  gap: 8px;
+  color: #e2eafa;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.scenario-player-progress {
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: #364c67;
+  accent-color: #8cc5ff;
+}
+.scenario-player-progress::-webkit-progress-bar { background: #364c67; }
+.scenario-player-progress::-webkit-progress-value { background: #8cc5ff; }
+.scenario-player-progress::-moz-progress-bar { background: #8cc5ff; }
+.scenario-player-controls { display: flex; gap: 6px; }
+.scenario-player-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 35px;
+  border: 1px solid #6986aa;
+  border-radius: 6px;
+  background: #223753;
+  color: #f3f7ff;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.scenario-player-controls [data-control="play"] { background: #2359a3; border-color: #6597d8; }
+.scenario-player-controls button:hover:not(:disabled) { background: #3d5b82; }
+.scenario-player-controls button:disabled { opacity: 0.55; cursor: default; }
+@media (max-width: 820px) {
+  #scenario-player { grid-template-columns: minmax(0, 1fr) auto; }
+  .scenario-player-timeline { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.task-details {
+  flex: 3 0 auto;
+  display: grid;
+  align-content: space-between;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  align-items: center;
+  gap: var(--task-gap) clamp(5px, 0.9vw, 12px);
+}
+.task-recommendation {
+  flex: 1 0 auto;
+  display: grid;
+  align-content: center;
+  gap: var(--task-gap);
+}
+.task-details > *,
+#scenario-audio-tools > * { grid-column: 1 / -1; }
+.task-details > .h { grid-row: 1; grid-column: 1; }
+#scenario-audio-tools { display: contents; }
+#scenario-audio-tools > .scenario-audio-button { grid-row: 1; grid-column: 2; }
+#scenario-audio-tools > .scenario-audio-notice {
+  grid-row: 1;
+  grid-column: 3;
+  justify-self: end;
+}
+
+@media (max-width: 780px) {
+  .top, .bottom { flex-wrap: wrap; }
+  .mapPanel, .taskPanel, .bottom > .panel { flex: 0 0 100%; max-width: none; }
+  .mapPanel { min-height: 260px; }
+  .ganttPanel { min-width: 0; }
+  .scenario-player-controls { flex-wrap: wrap; }
+}
+
+/* Keep the full task and player visible in the descriptive Ashdod trial on short screens. */
+@media (max-height: 650px) {
+  .root[data-scenario-id="SCN_905_H"][data-audio-condition="descriptive_audio"]:has(#scenario-player:not([hidden])) .taskPanel,
+  .root[data-scenario-id="SCN_908_H"][data-audio-condition="rationale_audio"]:has(#scenario-player:not([hidden])) .taskPanel {
+    --task-gap: 2px;
+    padding-block: 6px;
+  }
+}

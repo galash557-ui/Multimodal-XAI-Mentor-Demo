@@ -1,0 +1,327 @@
+{
+  "version": "pilot-comprehension-v1",
+  "notice": "שאלת הבנה זמנית לפיילוט",
+  "unsure_option": {
+    "id": "not_sure",
+    "label": "לא יודע/ת"
+  },
+  "scoring": {
+    "measure_id": "comprehension",
+    "method": "correct_count",
+    "version": "comprehension-0-to-2-v1"
+  },
+  "scenarios": {
+    "SCN_903_H": [
+      {
+        "id": "comprehension_information",
+        "type": "choice",
+        "version": "pilot-knowledge-wording-draft-v1",
+        "prompt": "באיזה מקטע במסלול ב׳ ציון הקליטה הוא הנמוך ביותר?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "במקטע הראשון."
+          },
+          {
+            "id": "option_2",
+            "label": "במקטע השני."
+          },
+          {
+            "id": "option_3",
+            "label": "במקטע השלישי."
+          },
+          {
+            "id": "option_4",
+            "label": "הציון זהה בשלושת המקטעים."
+          }
+        ],
+        "correct_option_id": "option_2"
+      },
+      {
+        "id": "comprehension_recommendation",
+        "type": "choice",
+        "version": "pilot-knowledge-wording-draft-v1",
+        "prompt": "מה מאפיין את ציוני הקליטה של מסלול ג׳ לאורך הדרך?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "ציון הקליטה עולה ממקטע למקטע."
+          },
+          {
+            "id": "option_2",
+            "label": "ציון הקליטה במקטע השני נמוך מהציונים בשני המקטעים האחרים."
+          },
+          {
+            "id": "option_3",
+            "label": "ציוני הקליטה קרובים זה לזה בשלושת המקטעים."
+          },
+          {
+            "id": "option_4",
+            "label": "ציון הקליטה הגבוה ביותר מופיע במקטע הראשון."
+          }
+        ],
+        "correct_option_id": "option_3"
+      }
+    ],
+    "SCN_904_H": [
+      {
+        "id": "comprehension_information",
+        "type": "choice",
+        "version": "pilot-knowledge-wording-draft-v1",
+        "prompt": "באיזה מסלול ציון החיסכון במקטע השני הוא הנמוך ביותר?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "מסלול א׳."
+          },
+          {
+            "id": "option_2",
+            "label": "מסלול ב׳."
+          },
+          {
+            "id": "option_3",
+            "label": "מסלול ג׳."
+          },
+          {
+            "id": "option_4",
+            "label": "הציון זהה בשלושת המסלולים."
+          }
+        ],
+        "correct_option_id": "option_2"
+      },
+      {
+        "id": "comprehension_recommendation",
+        "type": "choice",
+        "version": "pilot-knowledge-wording-draft-v1",
+        "prompt": "מה נכון לגבי ציוני הנוף והחיסכון של המסלול המומלץ במקטע השני?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "שני הציונים הם הגבוהים ביותר."
+          },
+          {
+            "id": "option_2",
+            "label": "ציון החיסכון הוא הגבוה ביותר וציון הנוף הוא הנמוך ביותר."
+          },
+          {
+            "id": "option_3",
+            "label": "שני הציונים הם הנמוכים ביותר."
+          },
+          {
+            "id": "option_4",
+            "label": "ציון הנוף הוא הגבוה ביותר וציון החיסכון הוא הנמוך ביותר."
+          }
+        ],
+        "correct_option_id": "option_4"
+      }
+    ],
+    "SCN_905_H": [
+      {
+        "id": "comprehension_information",
+        "type": "choice",
+        "version": "pilot-knowledge-wording-draft-v1",
+        "prompt": "באיזה מסלול ציון הקליטה במקטע השני הוא הנמוך ביותר?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "מסלול א׳."
+          },
+          {
+            "id": "option_2",
+            "label": "מסלול ב׳."
+          },
+          {
+            "id": "option_3",
+            "label": "מסלול ג׳."
+          },
+          {
+            "id": "option_4",
+            "label": "הציון זהה בשלושת המסלולים."
+          }
+        ],
+        "correct_option_id": "option_2"
+      },
+      {
+        "id": "comprehension_recommendation",
+        "type": "choice",
+        "version": "pilot-knowledge-wording-draft-v1",
+        "prompt": "איך מסלול ג׳ משתווה למסלול א׳ במהירות לאורך הדרך ובקליטה במקטע השני?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "ציוני המהירות שלו גבוהים יותר בכל המקטעים, אבל ציון הקליטה במקטע השני נמוך יותר."
+          },
+          {
+            "id": "option_2",
+            "label": "ציוני המהירות שלו גבוהים יותר בכל המקטעים, וגם ציון הקליטה במקטע השני גבוה יותר."
+          },
+          {
+            "id": "option_3",
+            "label": "יתרון המהירות שלו מופיע רק במקטע הראשון, וציון הקליטה במקטע השני זהה."
+          },
+          {
+            "id": "option_4",
+            "label": "ציוני המהירות שלו נמוכים יותר בכל המקטעים, אבל ציון הקליטה במקטע השני גבוה יותר."
+          }
+        ],
+        "correct_option_id": "option_2"
+      }
+    ],
+    "SCN_906_H": [
+      {
+        "id": "comprehension_information",
+        "type": "choice",
+        "version": "pilot-knowledge-wording-draft-v1",
+        "prompt": "באיזה מקטע במסלול א׳ ציון החיסכון הוא הגבוה ביותר?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "במקטע הראשון."
+          },
+          {
+            "id": "option_2",
+            "label": "במקטע השני."
+          },
+          {
+            "id": "option_3",
+            "label": "במקטע השלישי."
+          },
+          {
+            "id": "option_4",
+            "label": "הציון זהה בשלושת המקטעים."
+          }
+        ],
+        "correct_option_id": "option_2"
+      },
+      {
+        "id": "comprehension_recommendation",
+        "type": "choice",
+        "version": "pilot-knowledge-wording-draft-v1",
+        "prompt": "מה ההבדל בין ציוני החיסכון של מסלול א׳ ושל מסלול ב׳ לאורך הדרך?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "במסלול א׳ הציונים קרובים זה לזה. במסלול ב׳ יש ירידה חדה במקטע השני."
+          },
+          {
+            "id": "option_2",
+            "label": "במסלול א׳ הציונים יורדים ממקטע למקטע. במסלול ב׳ הם עולים."
+          },
+          {
+            "id": "option_3",
+            "label": "שני המסלולים קיבלו ציוני חיסכון זהים בכל מקטע."
+          },
+          {
+            "id": "option_4",
+            "label": "במסלול א׳ יש ירידה חדה במקטע השני. במסלול ב׳ הציונים קרובים זה לזה."
+          }
+        ],
+        "correct_option_id": "option_1"
+      }
+    ],
+    "SCN_907_H": [
+      {
+        "id": "comprehension_information",
+        "type": "choice",
+        "version": "pilot-rationale-knowledge-v1",
+        "prompt": "באיזה מסלול ציון הנוף במקטע השני הוא הגבוה ביותר?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "מסלול A."
+          },
+          {
+            "id": "option_2",
+            "label": "מסלול B."
+          },
+          {
+            "id": "option_3",
+            "label": "מסלול C."
+          },
+          {
+            "id": "option_4",
+            "label": "הציון זהה בכל המסלולים."
+          }
+        ],
+        "correct_option_id": "option_1"
+      },
+      {
+        "id": "comprehension_recommendation",
+        "type": "choice",
+        "version": "pilot-rationale-knowledge-v1",
+        "prompt": "מה היתרון של המסלול המומלץ ביחס לשאר המסלולים?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "יש בו יותר נוף במקטע האמצעי."
+          },
+          {
+            "id": "option_2",
+            "label": "ציוני הנוף שלו גבוהים יותר בתחילת הדרך ובסופה."
+          },
+          {
+            "id": "option_3",
+            "label": "הוא היחיד שבו מופיע נוף בכל שלושת המקטעים."
+          },
+          {
+            "id": "option_4",
+            "label": "ציון החיסכון שלו במקטע הראשון הוא הגבוה ביותר."
+          }
+        ],
+        "correct_option_id": "option_2"
+      }
+    ],
+    "SCN_908_H": [
+      {
+        "id": "comprehension_information",
+        "type": "choice",
+        "version": "pilot-rationale-knowledge-v1",
+        "prompt": "באיזה מסלול ציון המהירות במקטע השלישי נמוך משמעותית מהציונים בשני המקטעים הראשונים?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "מסלול A."
+          },
+          {
+            "id": "option_2",
+            "label": "מסלול B."
+          },
+          {
+            "id": "option_3",
+            "label": "מסלול C."
+          },
+          {
+            "id": "option_4",
+            "label": "בכל המסלולים."
+          }
+        ],
+        "correct_option_id": "option_1"
+      },
+      {
+        "id": "comprehension_recommendation",
+        "type": "choice",
+        "version": "pilot-rationale-knowledge-v1",
+        "prompt": "מה היתרון של מסלול ג׳ לעומת המסלול המומלץ, לפי דרישות המטלה?",
+        "options": [
+          {
+            "id": "option_1",
+            "label": "יש בו פחות עומס בשני המקטעים הראשונים."
+          },
+          {
+            "id": "option_2",
+            "label": "יש בו פחות עומס במקטע האחרון, וחיסכון גבוה יותר במקטע הראשון."
+          },
+          {
+            "id": "option_3",
+            "label": "ציון החיסכון שלו גבוה יותר בכל שלושת המקטעים."
+          },
+          {
+            "id": "option_4",
+            "label": "ציוני המהירות שלו זהים בכל המקטעים."
+          }
+        ],
+        "correct_option_id": "option_2"
+      }
+    ]
+  }
+}
