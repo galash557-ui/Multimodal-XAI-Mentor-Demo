@@ -1,39 +1,100 @@
 {
-  "version": "thesis-draft-2026-11-21-v1",
+  "version": "thesis-pilot-plspq-2026-12-v2",
   "scales": {
-    "unlabeled": {
-      "min": 1,
-      "max": 7
-    },
     "confidence": {
       "min": 1,
       "max": 7,
-      "anchors": { "1": "בכלל לא בטוח/ה", "7": "בטוח/ה מאוד" }
+      "anchors": {
+        "1": "בכלל לא בטוח/ה",
+        "7": "בטוח/ה מאוד"
+      }
     },
     "perceived_influence": {
       "min": 1,
       "max": 7,
-      "anchors": { "1": "כלל לא השפיע", "4": "השפיע במידה בינונית", "7": "השפיע במידה רבה מאוד" }
+      "anchors": {
+        "1": "כלל לא השפיע",
+        "4": "השפיע במידה בינונית",
+        "7": "השפיע במידה רבה מאוד"
+      }
     },
     "demand": {
       "min": 1,
       "max": 7,
-      "anchors": { "1": "נמוכה מאוד", "7": "גבוהה מאוד" }
+      "anchors": {
+        "1": "נמוכה מאוד",
+        "7": "גבוהה מאוד"
+      }
     },
     "performance": {
       "min": 1,
       "max": 7,
-      "anchors": { "1": "בכלל לא הצלחתי", "7": "הצלחתי מאוד" }
+      "anchors": {
+        "1": "בכלל לא הצלחתי",
+        "7": "הצלחתי מאוד"
+      }
     },
     "effort": {
       "min": 1,
       "max": 7,
-      "anchors": { "1": "מאמץ נמוך מאוד", "7": "מאמץ גבוה מאוד" }
+      "anchors": {
+        "1": "מאמץ נמוך מאוד",
+        "7": "מאמץ גבוה מאוד"
+      }
     },
     "extent": {
       "min": 1,
       "max": 7,
-      "anchors": { "1": "בכלל לא", "7": "במידה רבה מאוד" }
+      "anchors": {
+        "1": "בכלל לא",
+        "7": "במידה רבה מאוד"
+      }
+    },
+    "navigation_frequency": {
+      "min": 1,
+      "max": 5,
+      "anchors": {
+        "1": "איני משתמש/ת כלל",
+        "2": "פחות מפעם בשבוע",
+        "3": "פעם עד פעמיים בשבוע",
+        "4": "שלוש עד שש פעמים בשבוע",
+        "5": "מדי יום"
+      }
+    },
+    "digital_literacy": {
+      "min": 1,
+      "max": 7,
+      "anchors": {
+        "1": "נמוכה מאוד",
+        "7": "גבוהה מאוד"
+      }
+    },
+    "visualization_familiarity": {
+      "min": 1,
+      "max": 7,
+      "anchors": {
+        "1": "כלל לא מכיר/ה ולא רגיל/ה",
+        "7": "מכיר/ה ורגיל/ה מאוד"
+      }
+    },
+    "voice_guidance_frequency": {
+      "min": 1,
+      "max": 7,
+      "anchors": {
+        "1": "אף פעם",
+        "7": "תמיד"
+      }
+    },
+    "plspq_agreement": {
+      "min": 1,
+      "max": 5,
+      "anchors": {
+        "1": "כלל לא מסכים/ה",
+        "2": "לא מסכים/ה",
+        "3": "ניטרלי/ת (לא מסכים/ה ולא מתנגד/ת)",
+        "4": "מסכים/ה",
+        "5": "מסכים/ה מאוד"
+      }
     }
   },
   "questionnaires": {
@@ -138,20 +199,20 @@
         {
           "id": "navigation_frequency",
           "type": "scale",
-          "prompt": "באיזו תדירות את/ה משתמש/ת באפליקציות ניווט כגון Waze או Google Maps?",
-          "scale": "unlabeled"
+          "prompt": "באיזו תדירות את/ה משתמש/ת באפליקציות ניווט (כגון Waze או Google Maps)?",
+          "scale": "navigation_frequency"
         },
         {
           "id": "digital_literacy",
           "type": "scale",
           "prompt": "כיצד היית מדרג/ת את היכולת שלך ללמוד ולהשתמש באפליקציות ומוצרים דיגיטליים?",
-          "scale": "unlabeled"
+          "scale": "digital_literacy"
         },
         {
           "id": "visualization_familiarity",
           "type": "scale",
           "prompt": "עד כמה את/ה מכיר/ה ורגיל/ה לעבוד עם ויזואליזציות כגון גרפים, מפות ודיאגרמות?",
-          "scale": "unlabeled"
+          "scale": "visualization_familiarity"
         },
         {
           "id": "color_vision",
@@ -191,7 +252,7 @@
           "id": "voice_guidance_frequency",
           "type": "scale",
           "prompt": "באיזו תדירות את/ה משתמש/ת בהנחיה קולית בעת שימוש באפליקציות ניווט?",
-          "scale": "unlabeled"
+          "scale": "voice_guidance_frequency"
         }
       ]
     },
@@ -350,6 +411,97 @@
           "type": "scale",
           "prompt": "אני מרגיש/ה שהמערכת מוכרת לי ושאני מבין/ה כיצד היא פועלת.",
           "scale": "extent"
+        }
+      ]
+    },
+    "plspq": {
+      "title": "שאלון העדפות למידה",
+      "instruction": "יש לציין עד כמה את/ה מסכים/ה עם כל אחד מההיגדים.",
+      "scoring": {
+        "measure_id": "plspq",
+        "method": "dimension_means",
+        "version": "plspq-adapted-1-to-5-v1"
+      },
+      "items": [
+        {
+          "id": "plspq_06",
+          "type": "scale",
+          "prompt": "אני לומד/ת טוב יותר באמצעות קריאה של מה שהמרצה כותב על הלוח.",
+          "scale": "plspq_agreement",
+          "dimension_id": "visual",
+          "original_item_number": 6
+        },
+        {
+          "id": "plspq_10",
+          "type": "scale",
+          "prompt": "כאשר אני קורא/ת הנחיות, אני זוכר/ת אותן טוב יותר.",
+          "scale": "plspq_agreement",
+          "dimension_id": "visual",
+          "original_item_number": 10
+        },
+        {
+          "id": "plspq_12",
+          "type": "scale",
+          "prompt": "אני מבין/ה טוב יותר כאשר אני קורא/ת הנחיות.",
+          "scale": "plspq_agreement",
+          "dimension_id": "visual",
+          "original_item_number": 12
+        },
+        {
+          "id": "plspq_24",
+          "type": "scale",
+          "prompt": "אני לומד/ת טוב יותר באמצעות קריאה מאשר באמצעות הקשבה למישהו.",
+          "scale": "plspq_agreement",
+          "dimension_id": "visual",
+          "original_item_number": 24
+        },
+        {
+          "id": "plspq_29",
+          "type": "scale",
+          "prompt": "אני לומד/ת יותר מקריאת ספרי לימוד מאשר מהאזנה להרצאות.",
+          "scale": "plspq_agreement",
+          "dimension_id": "visual",
+          "original_item_number": 29
+        },
+        {
+          "id": "plspq_01",
+          "type": "scale",
+          "prompt": "כאשר המרצה אומר לי את ההנחיות, אני מבין/ה טוב יותר.",
+          "scale": "plspq_agreement",
+          "dimension_id": "auditory",
+          "original_item_number": 1
+        },
+        {
+          "id": "plspq_07",
+          "type": "scale",
+          "prompt": "כאשר מישהו אומר לי כיצד לעשות משהו, אני לומד/ת טוב יותר.",
+          "scale": "plspq_agreement",
+          "dimension_id": "auditory",
+          "original_item_number": 7
+        },
+        {
+          "id": "plspq_09",
+          "type": "scale",
+          "prompt": "אני זוכר/ת דברים ששמעתי טוב יותר מדברים שקראתי.",
+          "scale": "plspq_agreement",
+          "dimension_id": "auditory",
+          "original_item_number": 9
+        },
+        {
+          "id": "plspq_17",
+          "type": "scale",
+          "prompt": "אני לומד/ת טוב יותר בכיתה כאשר המרצה מעביר הרצאה.",
+          "scale": "plspq_agreement",
+          "dimension_id": "auditory",
+          "original_item_number": 17
+        },
+        {
+          "id": "plspq_20",
+          "type": "scale",
+          "prompt": "אני לומד/ת טוב יותר כאשר אני מקשיב/ה למישהו.",
+          "scale": "plspq_agreement",
+          "dimension_id": "auditory",
+          "original_item_number": 20
         }
       ]
     }

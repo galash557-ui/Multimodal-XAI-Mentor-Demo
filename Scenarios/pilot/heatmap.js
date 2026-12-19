@@ -590,15 +590,16 @@ document.getElementById("hideAll").onclick = () => setAllLayers(false);
 
 async function initialize() {
   if (!/^SCN_\d{3}_H$/.test(scenarioId ?? "")) throw new Error("Unknown scenario");
-  const [scenario, colors] = await Promise.all([
+  els.baseImg.src = "data/" + scenarioId + ".png";
+  const [scenario, colors, , audioModule] = await Promise.all([
     loadJson("data/" + scenarioId + ".json"),
-    loadJson("cividis.json")
+    loadJson("cividis.json"),
+    els.baseImg.decode(),
+    audioCondition ? import("./scenario-audio.js") : null
   ]);
   validateScenario(scenario);
   DATA = scenario;
   palette = colors;
-  els.baseImg.src = "data/" + scenarioId + ".png";
-  await els.baseImg.decode();
 
   document.title = "תרחיש ניווט – " + DATA.scenarioName;
   els.taskText.textContent = DATA.taskText;
@@ -623,7 +624,7 @@ async function initialize() {
     root.classList.add("audio-scenario");
     root.dataset.scenarioId = scenarioId;
     root.dataset.audioCondition = audioCondition;
-    const { loadScenarioAudio } = await import("./scenario-audio.js");
+    const { loadScenarioAudio } = audioModule;
     scenarioAudio = await loadScenarioAudio(scenarioId, audioCondition, DATA.routeScores, () => mapViewport?.fit());
     const general = scenarioAudio?.makeButton("general");
     if (general) {

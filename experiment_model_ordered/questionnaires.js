@@ -44,7 +44,7 @@ export async function loadQuestionnaires(flow) {
     if (new Set(items.map(item => item.id)).size !== items.length) {
       throw new Error("Duplicate questionnaire item ID: " + step.id);
     }
-    questionnaires.set(step.id, { title: definition.title, version: config.version, items, scoring });
+    questionnaires.set(step.id, { title: definition.title, instruction: definition.instruction, version: config.version, items, scoring });
   }
   return questionnaires;
 }
@@ -92,21 +92,9 @@ function renderItem(root, item) {
     const { min, max, anchors = {} } = item.scale;
     const options = Array.from({ length: max - min + 1 }, (_, index) => {
       const value = String(index + min);
-      return { id: value, label: value };
+      return { id: value, label: anchors[value] ? value + " – " + anchors[value] : value };
     });
     controls = addRadioOptions(field, item, options);
-    if (Object.keys(anchors).length) {
-      const labels = document.createElement("ul");
-      labels.className = "questionnaire-anchors";
-      labels.id = item.id + "-anchors";
-      for (const [value, text] of Object.entries(anchors)) {
-        const label = document.createElement("li");
-        label.textContent = value + " = " + text;
-        labels.appendChild(label);
-      }
-      descriptionIds.push(labels.id);
-      field.appendChild(labels);
-    }
   } else if (item.type === "choice") {
     controls = addRadioOptions(field, item, item.options);
   } else {
@@ -169,7 +157,7 @@ export function renderQuestionnaire(form, root, definition) {
   form.noValidate = true;
   form.classList.add("questionnaire");
   const instruction = document.createElement("p");
-  instruction.textContent = "יש להשיב על כל השאלות כדי להמשיך.";
+  instruction.textContent = definition.instruction ?? "יש להשיב על כל השאלות כדי להמשיך.";
   root.appendChild(instruction);
 
   const fields = definition.items.map(item => renderItem(root, item));
@@ -185,11 +173,12 @@ export function renderQuestionnaire(form, root, definition) {
       const answer = field.read();
       field.showError(answer === null);
       if (!answer) return null;
-      const { id, version, correct_option_id } = field.item;
+      const { id, version, correct_option_id, dimension_id, original_item_number } = field.item;
       return {
         item_id: id,
         item_version: version,
         ...answer,
+        ...(dimension_id && { dimension_id, original_item_number }),
         ...(correct_option_id && { correct_option_id, is_correct: answer.option_id === correct_option_id })
       };
     });
@@ -218,6 +207,17 @@ export function scoreQuestionnaire({ scoring, items }, answers) {
       value: coded.reduce((total, item) => total + item.value, 0),
       coded_items: coded
     };
+  }
+
+  if (scoring.method === "dimension_means") {
+    const dimensions = Object.fromEntries(["visual", "auditory"].map(dimension => {
+      const responses = answers.filter(answer => answer.dimension_id === dimension);
+      return [dimension, {
+        value: responses.reduce((total, answer) => total + answer.raw_value, 0) / responses.length,
+        item_count: responses.length, min: 1, max: 5
+      }];
+    }));
+    return { ...scoring, dimensions };
   }
 
   const coded = answers.map(({ item_id, raw_value }) => ({

@@ -8,7 +8,7 @@ const SCENARIO_INTERACTIONS = new Set([
   "route_inspected", "route_confirmation_opened", "route_confirmation_cancelled",
   "map_zoom", "map_reset", "map_pan", "map_filters_opened", "map_filters_closed", "map_layer_changed"
 ]);
-const PREPARATION = ["intro", "pilot_notice", "consent", "background", "training"];
+const PREPARATION = ["intro", "pilot_notice", "consent", "background", "plspq", "training"];
 const PAGE_COPY = {
   intro: {
     title: "ברוכים הבאים",
@@ -51,7 +51,8 @@ const state = {
   logs: { pages: [], practice_trials: [], trials: [], questionnaires: [], interactions: [] }
 };
 
-let trainingVideo;
+const MENTOR_DEMO = true;
+const warmedResources = new Set();
 const storageConfiguration = Object.freeze({ mode: "local" });
 
 const STORAGE_MESSAGES = {
@@ -93,7 +94,7 @@ function buildFlow(schedule) {
   const steps = PREPARATION.map(type => ({
     id: "pre:" + type,
     type,
-    questionnaire: type === "background" ? "background" : null
+    questionnaire: ["background", "plspq"].includes(type) ? type : null
   }));
 
   for (const condition of conditions) {
@@ -251,22 +252,27 @@ function addField(root, id, labelText, type) {
   return input;
 }
 
-function loadTrainingVideo() {
-  if (!trainingVideo) {
-    trainingVideo = (async () => {
-      const response = await fetch(assetPath("Videos/Introduction.mp4"));
-      if (!response.ok || !response.body) throw new Error("Training video is unavailable");
-      const reader = response.body.getReader();
-      const chunks = [];
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value);
-      }
-      return URL.createObjectURL(new Blob(chunks, { type: "video/mp4" }));
-    })().catch(() => null);
+// Warm only the next scenario and shared assets during reading/answering time.
+// Browser HTTP caching handles freshness and reuse, including across iframe visits.
+function warmNextScenario() {
+  const next = state.flow.slice(state.stepIndex + 1).find(step => step.type === "scenario");
+  if (!next || navigator.connection?.saveData) return;
+  const prefix = assetPath("Scenarios/pilot/");
+  const id = next.trial.scenario_id;
+  const resources = ["index.html", "heatmap.css", "heatmap.js", "map-viewport.js", "score-display.js",
+    "cividis.json", "vendor/maplibre-gl/dist/maplibre-gl.css",
+    "vendor/maplibre-gl/dist/maplibre-gl.js", "vendor/mapbox-gl-rtl-text/dist/mapbox-gl-rtl-text.js",
+    `data/${id}.json`, `data/${id}.png`];
+  if (next.condition.audio_enabled) resources.push("scenario-audio.js", "audio/manifest.json");
+  for (const resource of resources) {
+    const url = prefix + resource;
+    if (warmedResources.has(url)) continue;
+    warmedResources.add(url);
+    fetch(url, { priority: "low" }).then(response => {
+      if (!response.ok) throw new Error("Prefetch unavailable");
+      return response.arrayBuffer();
+    }).catch(() => warmedResources.delete(url));
   }
-  return trainingVideo;
 }
 
 async function startParticipant(code) {
@@ -402,8 +408,15 @@ function renderVideoPage(root, step) {
   status.setAttribute("role", "status");
   wrapper.appendChild(video);
   root.appendChild(wrapper);
-  const { submit } = makeForm(root, "המשך לתנאי הראשון", () => advance(step));
-  submit.disabled = true;
+  const { submit } = makeForm(root, "המשך לתנאי הראשון", () => {
+    video.pause();
+    advance(step);
+    if (!video.isConnected) {
+      video.removeAttribute("src");
+      video.load();
+    }
+  });
+  submit.disabled = !MENTOR_DEMO;
   video.addEventListener("ended", () => { submit.disabled = false; });
 
   function showVideoError() {
@@ -414,10 +427,8 @@ function renderVideoPage(root, step) {
 
   video.addEventListener("loadedmetadata", () => { status.hidden = true; });
   video.addEventListener("error", showVideoError);
-  loadTrainingVideo().then(url => {
-    if (!video.isConnected) return;
-    video.src = url || assetPath("Videos/Introduction.mp4");
-  });
+  // The browser streams the original MP4 directly and can request byte ranges.
+  video.src = assetPath("Videos/Introduction.mp4");
 }
 
 function renderTrialPage(step) {
@@ -503,6 +514,7 @@ function render() {
     return;
   }
 
+  warmNextScenario();
   const copy = step.questionnaire ? state.questionnaires.get(step.id) :
     step.type === "condition_intro" ? step.condition : PAGE_COPY[step.type];
   addHeading(root, copy.title);
@@ -541,7 +553,7 @@ window.addEventListener("message", event => {
 
   if (type === "scenario_loaded") {
     if (state.loadedScenario || !ROUTES.includes(recommendedRoute) || !ROUTES.includes(correctRoute)) return;
-    state.loadedScenario = { timestamp: now, recommendedRoute, correctRoute };
+    state.loadedScenario = { timestamp: now, readyAt: performance.now(), recommendedRoute, correctRoute };
     recordInteraction("scenario_loaded", { timestamp: now, start_ts: start });
     return;
   }
@@ -571,7 +583,9 @@ window.addEventListener("message", event => {
     start_ts: start,
     loaded_ts: loaded.timestamp,
     end_ts: now,
-    decision_time_ms: now - start
+    decision_start_ts: loaded.timestamp,
+    load_time_ms: loaded.timestamp - start,
+    decision_time_ms: Math.max(0, Math.round(performance.now() - loaded.readyAt))
   };
   const collection = step.phase === "practice" ? "practice_trials" : "trials";
   stopScenarioAudio();
@@ -597,6 +611,7 @@ function stopScenarioAudio() {
 
 window.addEventListener("pagehide", () => {
   stopScenarioAudio();
+  document.querySelector("#experimentVideo")?.pause();
   state.storage?.close();
 });
 window.addEventListener("pageshow", event => {
